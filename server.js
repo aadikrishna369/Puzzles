@@ -5,10 +5,11 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { scanTools, writeManifest } = require('./scan-tools');
+const { applySeo } = require('./seo');
 
 const ROOT = __dirname;
 const PORT = process.env.PORT || 3000;
-const PRIVATE = new Set(['server.js', 'build.js', 'scan-tools.js', 'package.json', 'package-lock.json', 'readme.md', 'node_modules']);
+const PRIVATE = new Set(['server.js', 'build.js', 'scan-tools.js', 'package.json', 'package-lock.json', 'readme.md', 'seo.js', 'site.config.js', 'prompt.txt', 'node_modules']);
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml',
@@ -49,6 +50,7 @@ http.createServer((req, res) => {
   });
 }).listen(PORT, () => {
   const tools = writeManifest(ROOT);
+  applySeo(ROOT);
   console.log(`\n  Puzzles is running -> http://localhost:${PORT}`);
   console.log(`  ${tools.length} tool(s) detected. Add a folder inside /tools and it appears automatically.\n`);
 });

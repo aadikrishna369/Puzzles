@@ -45,7 +45,7 @@
       cmyk: 'cmyk(' + k.c + '%, ' + k.m + '%, ' + k.y + '%, ' + k.k + '%)'
     };
   }
-  function ink(c) { return (c.r * 299 + c.g * 587 + c.b * 114) / 1000 > 140 ? '#0D0F17' : '#F4F3FF'; }
+  function ink(c) { return (c.r * 299 + c.g * 587 + c.b * 114) / 1000 > 140 ? (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#0D0F17') : '#F4F3FF'; }
 
   /* ---------- helpers ---------- */
   function toast(msg, type) {
@@ -186,7 +186,7 @@
     lctx.clearRect(0, 0, lp.width, lp.height);
     for (j = 0; j < n; j++) for (i = 0; i < n; i++) {
       var o = (j * n + i) * 4, x = cx - half + i, y = cy - half + j;
-      lctx.fillStyle = (x < 0 || y < 0 || x >= S.ow || y >= S.oh) ? '#0D0F17' : d[o + 3] ? 'rgb(' + d[o] + ',' + d[o + 1] + ',' + d[o + 2] + ')' : '#121522';
+      lctx.fillStyle = (x < 0 || y < 0 || x >= S.ow || y >= S.oh) ? (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#0D0F17') : d[o + 3] ? 'rgb(' + d[o] + ',' + d[o + 1] + ',' + d[o + 2] + ')' : '#121522';
       lctx.fillRect(i * cell, j * cell, cell + 0.5, cell + 0.5);
     }
     if (cell >= 11) {
@@ -194,7 +194,7 @@
       for (i = 1; i < n; i++) { lctx.moveTo(i * cell, 0); lctx.lineTo(i * cell, lp.height); lctx.moveTo(0, i * cell); lctx.lineTo(lp.width, i * cell); }
       lctx.stroke();
     }
-    lctx.strokeStyle = '#0D0F17'; lctx.lineWidth = 4; lctx.strokeRect(half * cell, half * cell, cell, cell);
+    lctx.strokeStyle = (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#0D0F17'); lctx.lineWidth = 4; lctx.strokeRect(half * cell, half * cell, cell, cell);
     lctx.strokeStyle = '#fff'; lctx.lineWidth = 2; lctx.strokeRect(half * cell, half * cell, cell, cell);
   }
   function drawOverlay() {
@@ -203,12 +203,12 @@
     S.picks.forEach(function (p) {
       if (p.x == null) return;
       octx.beginPath(); octx.arc(p.x + .5, p.y + .5, 7 * k, 0, 7);
-      octx.lineWidth = 4 * k; octx.strokeStyle = '#0D0F17'; octx.stroke();
+      octx.lineWidth = 4 * k; octx.strokeStyle = (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#0D0F17'); octx.stroke();
       octx.lineWidth = 2 * k; octx.strokeStyle = '#fff'; octx.stroke();
     });
     if (!S.cur || !S.hov) return;
     var x = S.cur.x + .5, y = S.cur.y + .5, g = 4 * k, l = 14 * k;
-    [[3 * k, '#0D0F17'], [1.2 * k, '#fff']].forEach(function (s) {
+    [[3 * k, (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#0D0F17')], [1.2 * k, '#fff']].forEach(function (s) {
       octx.lineWidth = s[0]; octx.strokeStyle = s[1]; octx.beginPath();
       octx.moveTo(x - g, y); octx.lineTo(x - l, y); octx.moveTo(x + g, y); octx.lineTo(x + l, y);
       octx.moveTo(x, y - g); octx.lineTo(x, y - l); octx.moveTo(x, y + g); octx.lineTo(x, y + l); octx.stroke();
@@ -285,7 +285,7 @@
     var cols = Math.min(cs.length, 6), rows = Math.ceil(cs.length / cols), cw = 200, bh = 190, ch = 292, pad = 28, gap = 20;
     var c = document.createElement('canvas'); c.width = pad * 2 + cols * cw + (cols - 1) * gap; c.height = pad * 2 + rows * ch + (rows - 1) * gap;
     var x = c.getContext('2d'), sans = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-    x.fillStyle = '#0D0F17'; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#0D0F17'); x.fillRect(0, 0, c.width, c.height);
     cs.forEach(function (col, i) {
       var ox = pad + (i % cols) * (cw + gap), oy = pad + Math.floor(i / cols) * (ch + gap);
       x.fillStyle = '#171A27'; rr(x, ox, oy, cw, ch, 18); x.fill();

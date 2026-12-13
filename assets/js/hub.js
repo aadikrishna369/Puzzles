@@ -22,20 +22,18 @@
 
   function card(t, i) {
     const base = root + 'tools/' + encodeURIComponent(t.slug) + '/';
-    const img = t.thumbnail ? `<img src="${base}${esc(t.thumbnail)}" alt="" loading="lazy" onerror="this.remove()">` : '';
-    const inner = `<div class="thumb"><div class="ph">${esc(t.icon)}</div>${img}<span class="badge ${t.status}">${LABEL[t.status]}</span></div>
-      <div class="body"><span class="cat">${esc(t.category)}</span><h3>${esc(t.name)}</h3>
-      ${t.tagline ? `<p class="tag">${esc(t.tagline)}</p>` : ''}${t.description ? `<p class="desc">${esc(t.description)}</p>` : ''}
-      ${t.tags.length ? `<div class="chips">${t.tags.slice(0, 4).map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
-      <span class="go">${t.status === 'soon' ? 'Coming soon' : 'Open tool <i>→</i>'}</span></div>`;
+    const badge = t.status === 'live' ? '' : `<span class="badge ${t.status}">${LABEL[t.status]}</span>`;
+    const inner = `<div class="top"><span class="cat">${esc(t.category)}</span>${badge}</div>
+      <h3>${esc(t.name)}</h3>${t.description ? `<p class="desc">${esc(t.description)}</p>` : ''}
+      <span class="go">${t.status === 'soon' ? 'Coming soon' : 'Open tool <i>→</i>'}</span>`;
     const d = `style="--d:${Math.min(i, 8) * 70}ms"`;
-    return t.status === 'soon' ? `<div class="card soon reveal" ${d}>${inner}</div>` : `<a class="card reveal" ${d} href="${base}">${inner}</a>`;
+    return t.status === 'soon' ? `<div class="card tool soon reveal" ${d}>${inner}</div>` : `<a class="card tool reveal" ${d} href="${base}">${inner}</a>`;
   }
 
   function render() {
     const term = q ? q.value.trim().toLowerCase() : '';
     let list = tools.filter(t => (cat === 'All' || t.category === cat) &&
-      (!term || [t.name, t.tagline, t.description, t.category, ...t.tags].join(' ').toLowerCase().includes(term)));
+      (!term || [t.name, t.description, t.category, ...t.tags].join(' ').toLowerCase().includes(term)));
     if (limit) list = list.slice(0, limit);
     hub.innerHTML = list.map(card).join('');
     if (emptyEl) emptyEl.classList.toggle('show', !list.length);

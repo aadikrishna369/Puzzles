@@ -1,18 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My New Tool - Puzzles</title>
-<link rel="icon" href="../../assets/favicon.svg">
+<!-- The SEO tags, theme and shared stylesheets are written in here automatically by "node build.js". Leave this head as it is. -->
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="back" href="../index.html">&larr; All tools</a>
-  <main>
-    <h1>My New Tool</h1>
-    <p>Build your tool here.</p>
-    <button id="go">Click me</button>
+  <nav class="pz-topbar">
+    <a class="pz-link" href="../index.html">&larr; All tools</a>
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle light and dark mode"></button>
+  </nav>
+  <main class="pz-main">
+    <header class="pz-head">
+      <h1>My New Tool</h1>
+      <p>One friendly sentence about what this tool does.</p>
+    </header>
+    <section class="pz-panel">
+      <label class="pz-field"><span>Your input</span><input id="input" type="text" placeholder="Type something"></label>
+      <button class="pz-btn" id="go" type="button">Run</button>
+      <p class="pz-result" id="out" hidden></p>
+    </section>
   </main>
   <script src="script.js"></script>
 </body>

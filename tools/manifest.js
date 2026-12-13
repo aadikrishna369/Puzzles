@@ -3,88 +3,84 @@ window.PUZZLES_TOOLS = [
   {
     "slug": "image-to-pdf",
     "name": "Images to PDF",
-    "tagline": "Turn a pile of photos into one polished PDF.",
-    "description": "Drag in as many images as you like, put them in order, rotate them, pick a page style and download a single PDF - with optional password, metadata and a size estimate. Everything runs in your browser, so your images never leave your device.",
+    "description": "Combine photos into a single, ordered PDF.",
+    "seo": "Turn JPG, PNG and WebP images into one PDF for free. Reorder and rotate pages, pick a layout, add a password. Runs in your browser, nothing is uploaded.",
+    "seoTitle": "",
     "category": "Documents",
-    "icon": "📄",
     "tags": [
       "pdf",
-      "images",
+      "images to pdf",
+      "jpg to pdf",
+      "png to pdf",
       "converter",
-      "documents"
+      "merge images"
     ],
     "status": "live",
     "featured": true,
-    "order": 1,
-    "thumbnail": "assets/thumbnail.png"
-  },
-  {
-    "slug": "image-compressor",
-    "name": "Image Compressor",
-    "tagline": "Shrink images in seconds—without them ever leaving your device.",
-    "description": "Drop, paste or upload images and compress them to PNG, JPG, JPEG or WebP with a simple slider or Low, Medium and High presets. See each file’s current size next to its estimated final size before you download. Everything runs in your browser, so your pictures stay private.",
-    "category": "Image Tools",
-    "icon": "🗜️",
-    "tags": [
-      "image",
-      "compress",
-      "optimize",
-      "png",
-      "jpg",
-      "webp",
-      "resize",
-      "privacy"
-    ],
-    "status": "live",
-    "featured": false,
-    "order": 10,
-    "thumbnail": "assets/thumbnail.png"
+    "order": 1
   },
   {
     "slug": "image-resizer",
     "name": "Image Resizer",
-    "tagline": "Resize any image your way — pixel‑perfect or silky smooth.",
-    "description": "Drop, paste or load an image from a URL, then resize it by pixels, percent or preset with a locked or free aspect ratio. Pick the resampling algorithm, from nearest‑neighbour for crisp pixel art to Lanczos for photos, and download as PNG, JPEG or WebP. Everything runs in your browser, so your files never leave your device.",
+    "description": "Resize images by pixels, percent or preset.",
+    "seo": "Resize images online by pixels, percent or preset with a locked aspect ratio. Choose Lanczos or nearest-neighbour and save as PNG, JPEG or WebP. Private, free.",
+    "seoTitle": "",
     "category": "Images",
-    "icon": "🖼️",
     "tags": [
-      "image",
-      "resize",
+      "image resizer",
+      "resize image",
       "scale",
-      "pixel art",
       "upscale",
       "downscale",
+      "pixel art",
       "png",
       "jpeg",
       "webp"
     ],
     "status": "live",
     "featured": false,
-    "order": 10,
-    "thumbnail": "assets/thumbnail.png"
+    "order": 10
+  },
+  {
+    "slug": "image-compressor",
+    "name": "Image Compressor",
+    "description": "Shrink PNG, JPG and WebP files in seconds.",
+    "seo": "Compress PNG, JPG and WebP images online with a simple quality slider and preview the final size before downloading. Free, and your files never leave your device.",
+    "seoTitle": "",
+    "category": "Images",
+    "tags": [
+      "image compressor",
+      "compress image",
+      "optimize",
+      "reduce file size",
+      "png",
+      "jpg",
+      "webp"
+    ],
+    "status": "live",
+    "featured": false,
+    "order": 11
   },
   {
     "slug": "image-color-picker",
     "name": "Image Color Picker",
-    "tagline": "Point at any pixel, get the perfect color.",
-    "description": "Drop or paste an image, click anywhere to pick exact colors and zoom in with a pixel‑grid magnifier. Copy HEX, RGB, HSL and CMYK values with human‑readable names, then let it extract the dominant color and a full palette. Export your colors as JSON, PNG, TXT or CSS — all in your browser, so your images never leave your device.",
+    "description": "Pick exact colors and palettes from any image.",
+    "seo": "Pick colors from any image with a pixel-grid magnifier, get HEX, RGB, HSL and CMYK values, extract a palette and export it. Free and private, no upload.",
+    "seoTitle": "",
     "category": "Images",
-    "icon": "🎨",
     "tags": [
-      "color",
-      "colour",
-      "picker",
+      "color picker",
+      "image color picker",
       "eyedropper",
       "palette",
-      "dominant color",
       "hex",
       "rgb",
       "hsl",
-      "cmyk"
+      "cmyk",
+      "dominant color"
     ],
     "status": "live",
     "featured": false,
-    "order": 11,
-    "thumbnail": "assets/thumbnail.png"
+    "order": 12
   }
 ];

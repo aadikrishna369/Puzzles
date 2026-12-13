@@ -8,13 +8,12 @@
   const cur = /\/tools(\/|$)/.test(path) ? 'tools' : path.includes('about') ? 'about' : path.includes('contact') ? 'contact' : path.endsWith('404.html') ? '' : 'home';
   const nav = [['home', 'Home', 'index.html'], ['tools', 'Tools', 'tools/index.html'], ['about', 'About', 'about.html'], ['contact', 'Contact', 'contact.html']];
 
-  document.body.insertAdjacentHTML('afterbegin', '<div class="bgfx"><i></i><i></i></div>');
-
-  const logo = `<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B7CFF"/><stop offset="1" stop-color="#45D6E8"/></linearGradient></defs><path fill="url(#lg)" d="${PIECE}"/></svg>`;
+  const logo = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${PIECE}"/></svg>`;
   const header = `<header class="nav"><div class="wrap nav-in">
     <a class="logo" href="${root}index.html">${logo}Puzzles</a>
     <nav class="menu">${nav.map(n => `<a href="${root}${n[2]}"${n[0] === cur ? ' class="on"' : ''}>${n[1]}</a>`).join('')}</nav>
     <a class="btn sm" href="${root}tools/index.html">Explore tools</a>
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle light and dark mode"></button>
     <button class="burger" aria-label="Menu">☰</button></div></header>`;
   const footer = `<footer class="foot"><div class="wrap"><div class="foot-g">
     <div><a class="logo" href="${root}index.html">${logo}Puzzles</a><p>Small, sharp tools for everyday tasks. Find the missing piece and get on with your day.</p></div>
@@ -26,6 +25,7 @@
   h ? h.outerHTML = header : document.body.insertAdjacentHTML('afterbegin', header);
   f ? f.outerHTML = footer : document.body.insertAdjacentHTML('beforeend', footer);
 
+  if (window.PZTheme) document.querySelectorAll('[data-theme-toggle]').forEach(b => { if (!b.firstChild) b.innerHTML = PZTheme.icon; });
   const navEl = document.querySelector('.nav');
   document.querySelector('.burger').addEventListener('click', () => navEl.classList.toggle('open'));
   document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => navEl.classList.remove('open')));

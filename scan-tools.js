@@ -2,8 +2,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const KEYS = ['name', 'tagline', 'description', 'category', 'icon', 'tags', 'status', 'featured', 'order'];
-const THUMBS = ['png', 'jpg', 'jpeg', 'webp', 'svg', 'gif'].map(e => 'assets/thumbnail.' + e);
+// Keys read from each tool's info.txt. (tagline / icon are accepted but no longer used.)
+const KEYS = ['name', 'description', 'seo', 'seo_title', 'category', 'tags', 'status', 'featured', 'order', 'tagline', 'icon'];
 
 function parseInfo(text) {
   const out = {};
@@ -34,15 +34,14 @@ function scanTools(root) {
     tools.push({
       slug: ent.name,
       name: info.name || titleCase(ent.name),
-      tagline: info.tagline || '',
-      description: info.description || '',
+      description: info.description || '',          // SHORT line shown on the tool card
+      seo: info.seo || '',                           // longer text used for the page's meta description
+      seoTitle: info.seo_title || '',
       category: info.category || 'General',
-      icon: info.icon || '🧩',
       tags: (info.tags || '').split(',').map(t => t.trim()).filter(Boolean),
       status: ['live', 'beta', 'soon'].includes(status) ? status : 'live',
       featured: /^(true|yes|1)$/i.test(info.featured || ''),
-      order: Number.isFinite(parseFloat(info.order)) ? parseFloat(info.order) : 999,
-      thumbnail: THUMBS.find(t => fs.existsSync(path.join(folder, t))) || null
+      order: Number.isFinite(parseFloat(info.order)) ? parseFloat(info.order) : 999
     });
   }
   return tools.sort((a, b) => (b.featured - a.featured) || (a.order - b.order) || a.name.localeCompare(b.name));

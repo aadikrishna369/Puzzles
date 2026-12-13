@@ -1,0 +1,110 @@
+=====================================================================================
+ PUZZLES - NEW TOOL PROMPT
+ 1) Fill in SECTION A below (only the lines after the colons).
+ 2) Copy EVERYTHING in this file (both sections) and paste it into Claude (or any AI).
+ 3) Save the files it gives you into  tools/<folder-name>/  and run:  node build.js
+=====================================================================================
+
+----------------------------- SECTION A: TOOL DETAILS (edit me) ----------------------
+
+Tool name (shown on the site):            Word Counter
+Folder name (lowercase-with-dashes):      word-counter
+Category (e.g. Images, Documents, Text):  Text
+Status (live / beta / soon):              live
+Featured (true / false):                  false
+Order (lower number = listed earlier):    20
+
+Short card description (ONE line, under 60 characters):
+Count words, characters and reading time instantly.
+
+SEO description (110-160 characters, mentions free + private):
+Count words, characters, sentences and reading time online. Free, instant and private: your text never leaves your browser.
+
+Tags / keywords (comma separated, not shown on the site):
+word counter, character count, reading time, text tool
+
+WHAT THE TOOL DOES (explain clearly, step by step):
+The visitor pastes or types text into a large box. The tool shows live counts for words,
+characters (with and without spaces), sentences, paragraphs and estimated reading time.
+
+INPUTS (what the user gives the tool: text, files, numbers, URLs, options...):
+- A text area. Optional: a "reading speed" number field (default 200 words per minute).
+
+OUTPUTS (what the user gets: numbers, a download, a preview, copied text...):
+- Live statistic tiles. A "Copy summary" button copies the numbers as text.
+
+EXTRA OPTIONS / SETTINGS / EDGE CASES TO HANDLE:
+- Empty text shows zeros. Handle very large text (100,000+ words) without freezing.
+
+DOES IT NEED ANY EXTERNAL LIBRARY?   (write "none" unless really needed):
+none
+
+----------------------------- SECTION B: BUILD RULES (do not edit) -------------------
+
+You are adding a new tool to the "Puzzles" website: a static site of small web tools.
+Use the details in SECTION A and produce a COMPLETE, working tool that follows ALL rules.
+
+DELIVERABLES - exactly these files, each in its own code block with its path as a heading:
+  tools/<folder-name>/index.html
+  tools/<folder-name>/style.css
+  tools/<folder-name>/script.js
+  tools/<folder-name>/info.txt
+
+1. info.txt - plain "key: value" lines, nothing else:
+     name:, description:, seo:, category:, tags:, status:, featured:, order:
+   description = the short one-liner. seo = the 110-160 character meta description.
+   Do NOT add tagline, icon or thumbnail fields. Do NOT create any thumbnail image.
+
+2. index.html
+   - Start with <!DOCTYPE html>, <html lang="en">, then a <head> that contains ONLY
+     the line   <link rel="stylesheet" href="style.css">
+     (plus the comment: <!-- SEO tags, theme and shared styles are added by "node build.js" -->).
+     Do NOT write <title>, meta description, Open Graph, favicon, canonical or any other SEO tag:
+     build.js generates them from info.txt and site.config.js.
+   - Body starts with this top bar (back link + light/dark toggle):
+       <nav class="pz-topbar"><a class="pz-link" href="../index.html">&larr; All tools</a>
+       <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle light and dark mode"></button></nav>
+   - Then <main class="pz-main"> with a <header class="pz-head"> holding ONE <h1> (the tool name)
+     and a one-sentence <p>. Use semantic HTML, label every input, give buttons type="button",
+     add aria-live="polite" to areas that update with results.
+   - Load the logic with <script src="script.js"></script> at the end of <body>.
+   - After the main tool, add a short <section> (2-4 sentences) explaining what the tool does and
+     that it runs in the browser. This helps SEO. Keep it plain and honest.
+
+3. style.css  - COLOURS AND LOOK
+   - NEVER write a hex, rgb() or hsl() colour. NEVER define your own :root colour variables.
+     Use ONLY these theme variables so light and dark mode work automatically:
+       --bg  page background          --card  panels/cards        --bg2   inputs, inset areas
+       --elev hover/raised surface    --line  borders             --text  main text
+       --text2 secondary text         --mute  hints/labels        --dis   disabled/dashed borders
+       --a    accent (buttons)        --on-a  text ON accent      --a2 / --cyan / --mint  softer accents
+       --pop  vivid POP colour (hover, focus, highlights, small markers - use sparingly)   --on-pop text ON pop
+       --ok --err --warn --info  status colours
+     For transparency use:  color-mix(in srgb, var(--a) 20%, transparent)
+   - Reuse the ready-made classes from assets/css/tool-base.css where they fit:
+       pz-topbar pz-link pz-main pz-head pz-panel pz-field pz-input pz-btn (pz-btn ghost)
+       pz-drop (file drop area) pz-result pz-toast
+     style.css should contain ONLY what is specific to this tool. Radius: var(--radius). Font: inherit.
+   - Do NOT add background images, gradients behind the page, glow blobs or illustrations.
+     The site background (scribble pattern) is provided globally. Do not use emoji as decoration.
+   - Responsive from 360px wide up. Visible :focus-visible outlines. Respect prefers-reduced-motion.
+   - Do not style body, html or * globally.
+
+4. script.js - BEHAVIOUR
+   - Plain JavaScript, no frameworks, no build step, no external network requests, no CDN links.
+     (If SECTION A truly requires a library, write it inline or explain it and ask first.)
+   - Everything runs in the visitor's browser. Never upload user files or text anywhere.
+   - Wrap code in an IIFE, use 'use strict', no global variables. Handle empty input, wrong file types,
+     very large input and errors with a friendly on-page message (no alert()).
+   - Any colour needed in JS (e.g. canvas) must be read from CSS:
+       getComputedStyle(document.documentElement).getPropertyValue('--text').trim()
+   - Add comments only where the logic is not obvious.
+
+5. QUALITY CHECK before you answer - confirm in one short list that:
+   - all four files exist and use the exact paths above;
+   - there is exactly one <h1>, no hard-coded colours, no title/meta/SEO tags in index.html;
+   - info.txt has all keys and the description is under 60 characters;
+   - the tool works with the keyboard, on mobile, and in both light and dark mode.
+
+After the code, add 3 short lines: where to save the folder, the command  node build.js  ,
+and how to preview it  node server.js  (open http://localhost:3000).

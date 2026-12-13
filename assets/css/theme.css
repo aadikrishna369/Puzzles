@@ -1,0 +1,70 @@
+/* ==========================================================================
+   PUZZLES THEME  -  the ONE file that controls how the whole site looks.
+   Every page and every tool reads these values. Change a hex code here,
+   save, refresh: the site (home, pages and all tools) follows.
+   ========================================================================== */
+
+/* ---------- LIGHT MODE palette (default) ---------- */
+:root{
+  --pal-bg:       #CBD4C2;   /* page background (behind the scribble pattern) */
+  --pal-surface:  #FFFCFF;   /* cards, panels, inputs */
+  --pal-text:     #50514F;   /* text and lines */
+  --pal-accent:   #50514F;   /* buttons, links, highlights (defaults to the text colour) */
+  --pal-on-accent:#FFFCFF;   /* text written ON an accent-coloured button */
+  --pal-pop:      #E4572E;   /* POP colour: the vivid tint used for highlights, hovers, focus rings, small markers */
+  --pal-on-pop:   #FFFCFF;   /* text written ON the pop colour */
+
+  /* status colours (success / error / warning / info) */
+  --ok:#2E7D5B; --err:#B3394A; --warn:#9A6B00; --info:#2F6DA8;
+
+  /* scribble background: strength and tile size */
+  --pattern-opacity:.065;
+  --pattern-filter:none;
+  --pattern-size:640px;
+  --shadow-ink:rgba(40,42,38,.28);
+  color-scheme:light;
+}
+
+/* ---------- DARK MODE palette ---------- */
+:root[data-theme="dark"]{
+  --pal-bg:       #011638;
+  --pal-surface:  #364156;
+  --pal-text:     #CDCDCD;
+  --pal-accent:   #CDCDCD;
+  --pal-on-accent:#011638;
+  --pal-pop:      #FFB454;
+  --pal-on-pop:   #011638;
+
+  --ok:#5FD3A0; --err:#FF8A9B; --warn:#F5C451; --info:#7DB4F0;
+
+  --pattern-opacity:.055;
+  --pattern-filter:invert(1);   /* strokes turn light on a dark page */
+  --shadow-ink:rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+
+/* ---------- Typography & shape (shared by everything) ---------- */
+:root{
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --radius:18px;
+}
+
+/* ---------- Derived tokens: no need to edit below this line ---------- */
+:root{
+  --bg:   var(--pal-bg);
+  --card: var(--pal-surface);
+  --bg2:  color-mix(in srgb,var(--pal-surface) 55%,var(--pal-bg));
+  --elev: color-mix(in srgb,var(--pal-text) 9%,var(--pal-surface));
+  --line: color-mix(in srgb,var(--pal-text) 24%,var(--pal-surface));
+  --text: var(--pal-text);
+  --text2:color-mix(in srgb,var(--pal-text) 88%,var(--pal-bg));
+  --mute: color-mix(in srgb,var(--pal-text) 72%,var(--pal-bg));
+  --dis:  color-mix(in srgb,var(--pal-text) 50%,var(--pal-bg));
+  --a:    var(--pal-accent);
+  --on-a: var(--pal-on-accent);
+  --pop:  var(--pal-pop);
+  --on-pop:var(--pal-on-pop);
+  --a2:   color-mix(in srgb,var(--pal-accent) 82%,var(--pal-bg));
+  --cyan: color-mix(in srgb,var(--pal-accent) 66%,var(--pal-bg));   /* secondary accent */
+  --mint: color-mix(in srgb,var(--pal-accent) 46%,var(--pal-bg));   /* tertiary accent  */
+}
