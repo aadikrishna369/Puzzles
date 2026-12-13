@@ -3,18 +3,17 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var els = {
-    duration: $('duration'), quality: $('quality'), audio: $('audio'),
+    duration: $('duration'), facing: $('facing'), quality: $('quality'), audio: $('audio'),
     start: $('startBtn'), save: $('saveBtn'), stop: $('stopBtn'),
-    dot: $('dot'), status: $('statusText'), msg: $('message'),
-    clips: $('clips'), empty: $('emptyNote')
+    stage: $('stage'), live: $('live'), badge: $('badge'),
+    status: $('statusText'), msg: $('message'), clips: $('clips'), empty: $('emptyNote')
   };
 
   var MEM_WARN_BYTES = 400 * 1024 * 1024;
-  var BITRATES = { '720': 2500000, '1080': 5000000, orig: 8000000 };
+  var BITRATES = { '480': 1200000, '720': 2500000, '1080': 5000000 };
 
   var stream = null, rec = null, header = null, chunks = [], bytes = 0;
-  var startTs = 0, timer = null, memWarned = false, clipCount = 0;
-  var clips = [];
+  var startTs = 0, timer = null, memWarned = false, clipCount = 0, urls = [];
 
   function say(text, kind) {
     els.msg.textContent = text || '';
@@ -38,13 +37,14 @@
     return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
   }
 
-  function setUi(recording) {
-    els.start.disabled = recording;
-    els.save.disabled = !recording;
-    els.stop.disabled = !recording;
-    els.quality.disabled = recording;
-    els.audio.disabled = recording;
-    els.dot.hidden = !recording;
+  function setUi(on) {
+    els.start.disabled = on;
+    els.save.disabled = !on;
+    els.stop.disabled = !on;
+    els.facing.disabled = on;
+    els.quality.disabled = on;
+    els.audio.disabled = on;
+    els.stage.hidden = !on;
   }
 
   function trim() {
@@ -75,27 +75,36 @@
     if (stream) {
       stream.getTracks().forEach(function (t) { t.onended = null; t.stop(); });
     }
+    els.live.srcObject = null;
     rec = null; stream = null; header = null; chunks = []; bytes = 0; memWarned = false;
     setUi(false);
   }
 
+  function cameraError(err) {
+    var n = err && err.name;
+    if (n === 'NotAllowedError' || n === 'SecurityError') return 'Camera permission was denied. Allow camera access in your browser settings and try again.';
+    if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'No suitable camera was found on this device.';
+    if (n === 'NotReadableError') return 'The camera is busy or in use by another app. Close it and try again.';
+    return 'Could not open the camera: ' + (err && err.message ? err.message : 'unknown error');
+  }
+
   async function start() {
     say('');
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia || !window.MediaRecorder) {
-      say('Your browser does not support screen recording. Try a recent desktop Chrome, Edge or Firefox.', 'error');
+    if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      say('Camera recording is not available here. Use a recent browser over HTTPS (or localhost).', 'error');
       return;
     }
     var q = els.quality.value;
-    var video = { frameRate: { ideal: 30 } };
-    if (q !== 'orig') video.height = { ideal: Number(q) };
+    var constraints = {
+      video: { facingMode: { ideal: els.facing.value }, height: { ideal: Number(q) }, frameRate: { ideal: 30 } },
+      audio: els.audio.checked
+    };
 
     try {
-      stream = await navigator.mediaDevices.getDisplayMedia({ video: video, audio: els.audio.checked });
+      stream = await navigator.mediaDevices.getUserMedia(constraints);
     } catch (err) {
       stream = null;
-      say(err && err.name === 'NotAllowedError'
-        ? 'Permission was denied or the picker was closed. Nothing is being recorded.'
-        : 'Could not start screen capture: ' + (err && err.message ? err.message : 'unknown error'), 'error');
+      say(cameraError(err), 'error');
       return;
     }
 
@@ -118,14 +127,21 @@
       bytes += e.data.size;
       trim();
     };
-    rec.onerror = function () { cleanup(); say('Recording stopped because of an error.', 'error'); };
+    rec.onerror = function () {
+      cleanup();
+      els.status.textContent = 'Camera is off.';
+      say('Recording stopped because of an error.', 'error');
+    };
 
-    // Stop if the user ends sharing from the browser's own bar.
+    // Camera can be cut off by the OS (call, app switch, unplugged webcam).
     stream.getVideoTracks()[0].onended = function () {
       cleanup();
-      say('Screen sharing ended, so recording stopped. Your saved clips are still below.', 'warn');
-      els.status.textContent = 'Not recording.';
+      els.status.textContent = 'Camera is off.';
+      say('The camera stopped (another app or the phone may have taken it). Your saved clips are still below.', 'warn');
     };
+
+    els.live.srcObject = stream;
+    try { await els.live.play(); } catch (e) { /* autoplay is already requested */ }
 
     startTs = Date.now();
     rec.start(1000);
@@ -136,7 +152,7 @@
     timer = setInterval(tick, 500);
     tick();
     if (els.audio.checked && !stream.getAudioTracks().length) {
-      say('Recording started without audio. The browser did not share any (in Chrome, tick "Share tab audio").', 'warn');
+      say('Recording started without audio. No microphone was available.', 'warn');
     }
   }
 
@@ -161,12 +177,11 @@
     clipCount++;
     var ext = type.indexOf('mp4') > -1 ? 'mp4' : 'webm';
     var url = URL.createObjectURL(blob);
-    var name = 'replay-' + clipCount + '.' + ext;
 
     var card = document.createElement('div');
     card.className = 'ir-clip';
     var v = document.createElement('video');
-    v.src = url; v.controls = true; v.preload = 'metadata';
+    v.src = url; v.controls = true; v.playsInline = true; v.preload = 'metadata';
     var meta = document.createElement('div');
     meta.className = 'ir-meta';
     var l = document.createElement('span');
@@ -178,20 +193,20 @@
     var actions = document.createElement('div');
     actions.className = 'ir-clip-actions';
     var dl = document.createElement('a');
-    dl.className = 'pz-btn'; dl.href = url; dl.download = name; dl.textContent = 'Download';
+    dl.className = 'pz-btn'; dl.href = url; dl.download = 'camera-replay-' + clipCount + '.' + ext; dl.textContent = 'Download';
     var del = document.createElement('button');
     del.type = 'button'; del.className = 'pz-btn ghost'; del.textContent = 'Delete';
     del.addEventListener('click', function () {
       URL.revokeObjectURL(url);
       card.remove();
-      clips = clips.filter(function (u) { return u !== url; });
-      els.empty.hidden = clips.length > 0;
+      urls = urls.filter(function (u) { return u !== url; });
+      els.empty.hidden = urls.length > 0;
     });
     actions.append(dl, del);
 
     card.append(v, meta, actions);
     els.clips.prepend(card);
-    clips.push(url);
+    urls.push(url);
     els.empty.hidden = true;
     say(partial
       ? 'Saved a partial clip of ' + dur.toFixed(0) + ' s (the buffer was not full yet). Recording continues.'
@@ -200,8 +215,8 @@
 
   function stop() {
     cleanup();
-    els.status.textContent = 'Not recording.';
-    say('Recording stopped and screen capture released.');
+    els.status.textContent = 'Camera is off.';
+    say('Recording stopped and the camera was released.');
   }
 
   els.start.addEventListener('click', start);

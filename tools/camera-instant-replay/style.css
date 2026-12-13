@@ -1,10 +1,13 @@
-.ir-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: end; }
+.ir-stage { position: relative; margin-bottom: 16px; border-radius: var(--radius); overflow: hidden; background: var(--bg2); border: 1px solid var(--line); }
+.ir-stage video { display: block; width: 100%; max-height: 60vh; object-fit: contain; }
+.ir-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius); background: var(--card); color: var(--text); border: 1px solid var(--line); font-size: .8rem; font-weight: 600; }
+.ir-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--err); animation: ir-pulse 1.2s ease-in-out infinite; }
+.ir-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: end; }
 .ir-check { display: flex; align-items: center; gap: 8px; }
 .ir-check input { width: 18px; height: 18px; accent-color: var(--a); }
 .ir-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .ir-actions .pz-btn:disabled { opacity: .5; cursor: not-allowed; }
-.ir-status { display: flex; align-items: center; gap: 10px; margin-top: 16px; color: var(--text2); font-variant-numeric: tabular-nums; }
-.ir-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--err); animation: ir-pulse 1.2s ease-in-out infinite; }
+.ir-status { margin-top: 16px; color: var(--text2); font-variant-numeric: tabular-nums; }
 .ir-message { margin: 8px 0 0; min-height: 1.4em; color: var(--text2); }
 .ir-message.error { color: var(--err); }
 .ir-message.warn { color: var(--warn); }
@@ -16,6 +19,7 @@
 .ir-meta { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0; color: var(--text2); font-size: .9rem; }
 .ir-clip-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .ir-about { margin-top: 12px; color: var(--text2); }
-.ir-dot:focus-visible, .ir-clip a:focus-visible, .ir-clip button:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
+.ir-clip a:focus-visible, .ir-clip button:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
 @keyframes ir-pulse { 50% { opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { .ir-dot { animation: none; } }
+@media (max-width: 480px) { .ir-actions .pz-btn { flex: 1 1 100%; } }

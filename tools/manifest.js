@@ -20,25 +20,26 @@ window.PUZZLES_TOOLS = [
     "order": 1
   },
   {
-    "slug": "instant-replay-recorder",
-    "name": "Instant Replay Recorder",
-    "description": "Save the last few seconds of your screen instantly.",
-    "seo": "Record and save the last 10, 20 or 60 seconds of your screen for free. Private, instant screen recording processed entirely in your browser.",
+    "slug": "camera-instant-replay",
+    "name": "Camera Instant Replay",
+    "description": "Save the last few seconds from your camera instantly.",
+    "seo": "Record and save the last 10, 20 or 60 seconds from your phone or webcam for free. Private instant replay camera recorder that runs in your browser.",
     "seoTitle": "",
     "category": "Video",
     "tags": [
       "instant replay",
-      "screen recorder",
+      "camera recorder",
+      "phone camera",
+      "webcam",
       "last 10 seconds",
       "background recording",
-      "screen capture",
       "clip recorder",
-      "replay recorder",
+      "replay camera",
       "browser recorder"
     ],
     "status": "beta",
     "featured": true,
-    "order": 25
+    "order": 26
   },
   {
     "slug": "image-resizer",

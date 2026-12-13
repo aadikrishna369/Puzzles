@@ -1,0 +1,8 @@
+name: Camera Instant Replay
+description: Save the last few seconds from your camera instantly.
+seo: Record and save the last 10, 20 or 60 seconds from your phone or webcam for free. Private instant replay camera recorder that runs in your browser.
+category: Video
+tags: instant replay, camera recorder, phone camera, webcam, last 10 seconds, background recording, clip recorder, replay camera, browser recorder
+status: beta
+featured: true
+order: 26
