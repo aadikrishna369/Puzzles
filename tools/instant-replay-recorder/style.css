@@ -1,0 +1,21 @@
+.ir-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: end; }
+.ir-check { display: flex; align-items: center; gap: 8px; }
+.ir-check input { width: 18px; height: 18px; accent-color: var(--a); }
+.ir-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.ir-actions .pz-btn:disabled { opacity: .5; cursor: not-allowed; }
+.ir-status { display: flex; align-items: center; gap: 10px; margin-top: 16px; color: var(--text2); font-variant-numeric: tabular-nums; }
+.ir-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--err); animation: ir-pulse 1.2s ease-in-out infinite; }
+.ir-message { margin: 8px 0 0; min-height: 1.4em; color: var(--text2); }
+.ir-message.error { color: var(--err); }
+.ir-message.warn { color: var(--warn); }
+.ir-h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+.ir-hint { color: var(--mute); }
+.ir-clips { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.ir-clip { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; }
+.ir-clip video { width: 100%; border-radius: var(--radius); background: var(--bg2); }
+.ir-meta { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0; color: var(--text2); font-size: .9rem; }
+.ir-clip-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ir-about { margin-top: 12px; color: var(--text2); }
+.ir-dot:focus-visible, .ir-clip a:focus-visible, .ir-clip button:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
+@keyframes ir-pulse { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .ir-dot { animation: none; } }

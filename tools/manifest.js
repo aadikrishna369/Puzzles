@@ -20,6 +20,27 @@ window.PUZZLES_TOOLS = [
     "order": 1
   },
   {
+    "slug": "instant-replay-recorder",
+    "name": "Instant Replay Recorder",
+    "description": "Save the last few seconds of your screen instantly.",
+    "seo": "Record and save the last 10, 20 or 60 seconds of your screen for free. Private, instant screen recording processed entirely in your browser.",
+    "seoTitle": "",
+    "category": "Video",
+    "tags": [
+      "instant replay",
+      "screen recorder",
+      "last 10 seconds",
+      "background recording",
+      "screen capture",
+      "clip recorder",
+      "replay recorder",
+      "browser recorder"
+    ],
+    "status": "beta",
+    "featured": true,
+    "order": 25
+  },
+  {
     "slug": "image-resizer",
     "name": "Image Resizer",
     "description": "Resize images by pixels, percent or preset.",
@@ -82,5 +103,20 @@ window.PUZZLES_TOOLS = [
     "status": "live",
     "featured": false,
     "order": 12
+  },
+  {
+    "slug": "image-cropper",
+    "name": "Image Cropper",
+    "description": "Crop your images easily!",
+    "seo": "Crop images online for free with Puzzles Image Cropper. Easily resize, trim, and crop pictures to your desired dimensions. No downloads or sign-ups required.",
+    "seoTitle": "",
+    "category": "Image",
+    "tags": [
+      "image",
+      "crop"
+    ],
+    "status": "live",
+    "featured": false,
+    "order": 20
   }
 ];

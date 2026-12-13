@@ -1,0 +1,43 @@
+.pz-main [hidden] { display: none !important; }
+
+.ic-drop { display: flex; flex-direction: column; align-items: center; gap: .6rem; text-align: center; cursor: pointer; }
+.ic-drop p { margin: 0; }
+.ic-drop.is-over { border-color: var(--pop); background: color-mix(in srgb, var(--pop) 10%, transparent); }
+.ic-drop:focus-visible,
+.ic-stage canvas:focus-visible,
+.ic-work .pz-btn:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
+
+.ic-hint { color: var(--mute); font-size: .9rem; margin: 0; }
+.ic-msg { min-height: 1.4em; margin: .6rem 0; color: var(--text2); }
+.ic-msg[data-type="err"] { color: var(--err); }
+.ic-msg[data-type="ok"] { color: var(--ok); }
+.ic-msg[data-type="warn"] { color: var(--warn); }
+
+.ic-work { display: flex; flex-direction: column; gap: .9rem; }
+.ic-work:fullscreen, .ic-work.ic-fake-fs { background: var(--bg); padding: 1rem; overflow: auto; border-radius: 0; }
+.ic-work.ic-fake-fs { position: fixed; inset: 0; z-index: 100; }
+
+.ic-bar { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; }
+.ic-modes { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ic-modes .pz-btn[aria-pressed="true"] { background: var(--a); color: var(--on-a); border-color: var(--a); }
+
+.ic-opts { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; }
+.ic-precise { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; width: 100%; max-width: 560px; }
+.ic-poly { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+.ic-stage { height: min(65vh, 540px); background: var(--bg2); border: 1px dashed var(--dis); border-radius: var(--radius); overflow: hidden; }
+.ic-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.ic-work:fullscreen .ic-stage, .ic-work.ic-fake-fs .ic-stage { height: calc(100vh - 17rem); min-height: 260px; }
+
+.ic-out { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; }
+.ic-out input[type="range"] { accent-color: var(--a); width: 100%; min-width: 160px; }
+
+.ic-result { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
+.ic-result img { display: block; max-width: 100%; max-height: 320px; background: var(--bg2); border-radius: var(--radius); }
+
+@media (max-width: 480px) {
+  .ic-precise { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ic-work * { transition: none !important; scroll-behavior: auto !important; }
+}

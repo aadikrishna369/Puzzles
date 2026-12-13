@@ -1,0 +1,8 @@
+name: Image Cropper
+description: Crop your images easily!
+seo: Crop images online for free with Puzzles Image Cropper. Easily resize, trim, and crop pictures to your desired dimensions. No downloads or sign-ups required.
+category: Image
+tags: image, crop
+status: live
+featured: false
+order: 20

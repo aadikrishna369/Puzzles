@@ -1,0 +1,8 @@
+name: Instant Replay Recorder
+description: Save the last few seconds of your screen instantly.
+seo: Record and save the last 10, 20 or 60 seconds of your screen for free. Private, instant screen recording processed entirely in your browser.
+category: Video
+tags: instant replay, screen recorder, last 10 seconds, background recording, screen capture, clip recorder, replay recorder, browser recorder
+status: beta
+featured: true
+order: 25
