@@ -1,0 +1,61 @@
+/* Tool-specific styles only. Colours come from the theme variables. */
+.mp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mp-work { border: 0; padding: 0; margin: 0; min-width: 0; }
+.mp-work:disabled { opacity: .6; pointer-events: none; }
+
+.mp-drop { text-align: center; display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.mp-drop.over { border-color: var(--pop); background: color-mix(in srgb, var(--pop) 12%, transparent); }
+
+.mp-msg { margin: 0 0 1rem; padding: .7rem .9rem; border: 1px solid var(--line); border-left: 4px solid var(--info); border-radius: var(--radius); background: var(--card); color: var(--text); overflow-wrap: anywhere; }
+.mp-msg.err { border-left-color: var(--err); }
+.mp-msg.ok { border-left-color: var(--ok); }
+.mp-msg.warn { border-left-color: var(--warn); }
+
+.mp-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .9rem; }
+.mp-confirm { display: inline-flex; flex-wrap: wrap; gap: .5rem; align-items: center; color: var(--text2); }
+
+.mp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+.mp-card { display: grid; grid-template-columns: auto 64px 1fr; gap: .6rem .8rem; align-items: center; padding: .6rem; background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); }
+.mp-card.dragging { opacity: .45; border-color: var(--pop); }
+.mp-card.is-bad { border-color: var(--err); }
+.mp-handle { cursor: grab; border: 1px solid var(--line); background: var(--card); color: var(--mute); border-radius: var(--radius); padding: .5rem .45rem; font: inherit; line-height: 1; touch-action: none; }
+.mp-handle:hover { color: var(--pop); border-color: var(--pop); }
+.mp-thumbwrap { width: 64px; height: 84px; overflow: hidden; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) / 2); }
+.mp-thumbwrap canvas { max-width: 100%; max-height: 100%; }
+.mp-name { font-weight: 600; color: var(--text); overflow-wrap: anywhere; margin: 0; }
+.mp-meta { color: var(--text2); font-size: .875rem; margin: .15rem 0 0; }
+.mp-status { font-size: .875rem; margin: .15rem 0 0; color: var(--mute); }
+.mp-status.is-err { color: var(--err); }
+.mp-btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .4rem; }
+.mp-btns .pz-btn { font-size: .85rem; padding: .35rem .6rem; }
+
+.mp-pages { grid-column: 1 / -1; border-top: 1px dashed var(--dis); padding-top: .7rem; }
+.mp-pagebar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .6rem; }
+.mp-pagebar .pz-input { width: 11rem; max-width: 100%; }
+.mp-pagemsg { flex-basis: 100%; margin: 0; font-size: .875rem; color: var(--text2); }
+.mp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: .6rem; max-height: 22rem; overflow-y: auto; padding: .2rem; }
+.mp-page { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: .4rem; border: 1px solid var(--line); border-radius: calc(var(--radius) / 2); background: var(--card); color: var(--text2); font-size: .8rem; cursor: pointer; }
+.mp-page canvas { max-width: 100%; height: auto; }
+.mp-page:has(input:checked) { border-color: var(--a); }
+.mp-page:has(input:focus-visible) { outline: 2px solid var(--pop); outline-offset: 2px; }
+
+.mp-label { display: block; margin-bottom: .3rem; }
+.mp-radios { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.mp-inline { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; }
+.mp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.mp-hint { color: var(--mute); font-size: .875rem; margin: .4rem 0 0; }
+.mp-summary { margin: 0 0 .6rem; font-weight: 600; color: var(--text); }
+.mp-warn { color: var(--warn); margin: 0 0 .6rem; }
+.mp-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.mp-prog { margin-top: .8rem; display: flex; flex-direction: column; gap: .3rem; color: var(--text2); }
+.mp-prog progress { width: 100%; accent-color: var(--a); }
+.mp-about { margin-top: 2rem; color: var(--text2); }
+
+.mp-handle:focus-visible, .mp-card button:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
+
+@media (max-width: 520px) {
+  .mp-two { grid-template-columns: 1fr; }
+  .mp-card { grid-template-columns: auto 52px 1fr; }
+  .mp-thumbwrap { width: 52px; height: 70px; }
+}
+@media (prefers-reduced-motion: reduce) { .mp-card, .mp-drop { transition: none; } }

@@ -1,0 +1,8 @@
+name: PDF Compressor
+description: Shrink a PDF file size, right in your browser.
+seo: Compress a PDF online for free and reduce its file size in seconds. Private by design: your file is compressed in your browser and never uploaded.
+category: Documents
+tags: pdf compressor, compress pdf, reduce pdf size, shrink pdf, pdf optimiser
+status: live
+featured: false
+order: 31

@@ -1,0 +1,48 @@
+.aip-msg { padding: 10px 14px; border: 1px solid var(--err); border-radius: var(--radius); background: color-mix(in srgb, var(--err) 12%, transparent); color: var(--text); margin-bottom: 14px; }
+.aip-msg.info { border-color: var(--info); background: color-mix(in srgb, var(--info) 12%, transparent); }
+.aip-mute { color: var(--mute); font-size: 0.9em; }
+.aip-warn { padding: 8px 12px; border: 1px solid var(--warn); border-radius: var(--radius); background: color-mix(in srgb, var(--warn) 14%, transparent); margin: 8px 0; }
+.aip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.aip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.aip-toggle { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.aip-toggle label { padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg2); cursor: pointer; }
+.aip-toggle label:has(input:checked) { border-color: var(--pop); background: color-mix(in srgb, var(--pop) 18%, transparent); }
+.aip-toggle label:has(input:focus-visible) { outline: 2px solid var(--pop); outline-offset: 2px; }
+
+.aip-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0; }
+.aip-thumbs figure { margin: 0; flex: 0 0 auto; text-align: center; font-size: 0.75em; color: var(--mute); }
+.aip-thumbs canvas, .aip-thumbs .aip-ph { display: block; width: 64px; height: 84px; border: 1px solid var(--line); background: var(--bg2); object-fit: contain; }
+
+.aip-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.aip-card { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.aip-card.drag-over { border-color: var(--pop); }
+.aip-card img { width: 64px; height: 64px; object-fit: contain; background: var(--bg2); }
+.aip-card .nm { font-weight: 600; overflow-wrap: anywhere; }
+.aip-card .aip-row { margin: 6px 0 0; }
+.aip-card .pz-btn { padding: 4px 10px; font-size: 0.85em; }
+.aip-card select { max-width: 100%; }
+
+.aip-strip { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); }
+.aip-chip { padding: 4px 8px; border: 1px solid var(--dis); border-radius: var(--radius); font-size: 0.85em; background: var(--card); }
+.aip-chip.new { border-color: var(--pop); background: color-mix(in srgb, var(--pop) 18%, transparent); }
+
+.aip-place { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 760px) { .aip-place { grid-template-columns: 1fr; } }
+.aip-stagewrap { overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg2); padding: 8px; }
+.aip-stage { position: relative; margin: 0 auto; touch-action: none; user-select: none; }
+.aip-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aip-ov { position: absolute; cursor: move; box-sizing: border-box; }
+.aip-ov img { position: absolute; left: 50%; top: 50%; display: block; pointer-events: none; object-fit: fill; }
+.aip-ov.sel { outline: 2px solid var(--pop); }
+.aip-ov:focus-visible { outline: 2px solid var(--pop); }
+.aip-handle { position: absolute; right: -8px; bottom: -8px; width: 16px; height: 16px; background: var(--pop); border: 2px solid var(--on-pop); border-radius: 50%; cursor: nwse-resize; display: none; }
+.aip-ov.sel .aip-handle { display: block; }
+.aip-pl-item { display: block; width: 100%; text-align: left; padding: 6px 10px; margin: 4px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--text); cursor: pointer; font: inherit; }
+.aip-pl-item.sel { border-color: var(--pop); }
+.aip-pl-item:focus-visible { outline: 2px solid var(--pop); }
+.aip-pl-group { font-size: 0.85em; color: var(--mute); margin-top: 8px; }
+.aip-card[draggable="true"] { cursor: grab; }
+
+.pz-drop.aip-over { border-color: var(--pop); }
+.pz-main[inert] { opacity: 0.7; }
+@media (prefers-reduced-motion: reduce) { .aip-ov, .aip-handle, .aip-card, .pz-main[inert] { transition: none; animation: none; } }

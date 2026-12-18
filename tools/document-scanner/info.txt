@@ -1,0 +1,8 @@
+name: Document Scanner
+description: Scan documents with your camera into a PDF.
+seo: Scan documents to PDF online for free with your camera. Auto-crop, straighten and enhance pages privately in your browser - nothing is uploaded.
+category: Documents
+tags: document scanner, scan to pdf, camera scanner, scan documents, photo to pdf
+status: live
+featured: true
+order: 29

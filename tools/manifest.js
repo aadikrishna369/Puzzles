@@ -20,26 +20,40 @@ window.PUZZLES_TOOLS = [
     "order": 1
   },
   {
-    "slug": "camera-instant-replay",
-    "name": "Camera Instant Replay",
-    "description": "Save the last few seconds from your camera instantly.",
-    "seo": "Record and save the last 10, 20 or 60 seconds from your phone or webcam for free. Private instant replay camera recorder that runs in your browser.",
+    "slug": "instant-replay",
+    "name": "Instant Replay",
+    "description": "Save the last 10 seconds, after it happens.",
+    "seo": "Instant replay camera online: record continuously and save the last 10, 20 or 30 seconds after the moment happens. Free, private, no uploads.",
     "seoTitle": "",
     "category": "Video",
     "tags": [
-      "instant replay",
-      "camera recorder",
-      "phone camera",
-      "webcam",
-      "last 10 seconds",
-      "background recording",
-      "clip recorder",
+      "instant replay camera",
+      "rolling buffer recorder",
+      "save last 10 seconds",
       "replay camera",
-      "browser recorder"
+      "dashcam recorder"
     ],
-    "status": "beta",
+    "status": "live",
     "featured": true,
-    "order": 26
+    "order": 28
+  },
+  {
+    "slug": "document-scanner",
+    "name": "Document Scanner",
+    "description": "Scan documents with your camera into a PDF.",
+    "seo": "Scan documents to PDF online for free with your camera. Auto-crop, straighten and enhance pages privately in your browser - nothing is uploaded.",
+    "seoTitle": "",
+    "category": "Documents",
+    "tags": [
+      "document scanner",
+      "scan to pdf",
+      "camera scanner",
+      "scan documents",
+      "photo to pdf"
+    ],
+    "status": "live",
+    "featured": true,
+    "order": 29
   },
   {
     "slug": "image-resizer",
@@ -119,5 +133,77 @@ window.PUZZLES_TOOLS = [
     "status": "live",
     "featured": false,
     "order": 20
+  },
+  {
+    "slug": "pdf-to-images",
+    "name": "PDF to Images",
+    "description": "Convert selected PDF pages to PNG or JPG images.",
+    "seo": "Convert PDF pages to PNG or JPG images online. Free and private: pick the pages you want and download them as images or a ZIP, right in your browser.",
+    "seoTitle": "",
+    "category": "Documents",
+    "tags": [
+      "pdf to image",
+      "pdf to png",
+      "pdf to jpg",
+      "convert pdf pages",
+      "pdf converter"
+    ],
+    "status": "live",
+    "featured": false,
+    "order": 30
+  },
+  {
+    "slug": "pdf-compressor",
+    "name": "PDF Compressor",
+    "description": "Shrink a PDF file size, right in your browser.",
+    "seo": "Compress a PDF online for free and reduce its file size in seconds. Private by design: your file is compressed in your browser and never uploaded.",
+    "seoTitle": "",
+    "category": "Documents",
+    "tags": [
+      "pdf compressor",
+      "compress pdf",
+      "reduce pdf size",
+      "shrink pdf",
+      "pdf optimiser"
+    ],
+    "status": "live",
+    "featured": false,
+    "order": 31
+  },
+  {
+    "slug": "add-images-to-pdf",
+    "name": "Add Images to PDF",
+    "description": "Insert images into a PDF, exactly where you want.",
+    "seo": "Add JPG or PNG images to a PDF online for free. Insert them as new pages or place them on a page, privately in your browser - no uploads.",
+    "seoTitle": "",
+    "category": "Documents",
+    "tags": [
+      "add image to pdf",
+      "insert image in pdf",
+      "images to pdf",
+      "jpg to pdf page",
+      "stamp image on pdf"
+    ],
+    "status": "live",
+    "featured": false,
+    "order": 32
+  },
+  {
+    "slug": "merge-pdf",
+    "name": "Merge PDF",
+    "description": "Combine multiple PDFs into one, in any order.",
+    "seo": "Merge PDF files online for free into one document. Reorder files, pick pages and download, privately in your browser - your files are never uploaded.",
+    "seoTitle": "",
+    "category": "Documents",
+    "tags": [
+      "merge pdf",
+      "combine pdf",
+      "join pdf files",
+      "pdf merger",
+      "merge pdf pages"
+    ],
+    "status": "live",
+    "featured": false,
+    "order": 33
   }
 ];

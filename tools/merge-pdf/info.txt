@@ -1,0 +1,8 @@
+name: Merge PDF
+description: Combine multiple PDFs into one, in any order.
+seo: Merge PDF files online for free into one document. Reorder files, pick pages and download, privately in your browser - your files are never uploaded.
+category: Documents
+tags: merge pdf, combine pdf, join pdf files, pdf merger, merge pdf pages
+status: live
+featured: false
+order: 33

@@ -1,0 +1,8 @@
+name: Add Images to PDF
+description: Insert images into a PDF, exactly where you want.
+seo: Add JPG or PNG images to a PDF online for free. Insert them as new pages or place them on a page, privately in your browser - no uploads.
+category: Documents
+tags: add image to pdf, insert image in pdf, images to pdf, jpg to pdf page, stamp image on pdf
+status: live
+featured: false
+order: 32

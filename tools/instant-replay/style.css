@@ -1,0 +1,443 @@
+/* Instant Replay - tool-specific styles only.
+   All colours come from the shared theme variables so light/dark mode
+   work automatically. No hard-coded colours anywhere in this file. */
+
+.ir-panel[hidden],
+.ir-placeholder[hidden],
+.ir-overlay[hidden],
+.ir-camera-tools[hidden] {
+  display: none !important;
+}
+
+.ir-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.ir-h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.ir-note {
+  margin: 0;
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+
+.ir-state {
+  margin: 0;
+  font-weight: 700;
+  color: var(--text);
+  min-height: 1.25em;
+}
+
+.ir-state.is-ready {
+  color: var(--ok);
+}
+
+.ir-meta,
+.ir-status {
+  margin: 0;
+  color: var(--text2);
+  font-size: 0.92rem;
+  min-height: 1.15em;
+}
+
+.ir-status.is-error {
+  color: var(--err);
+}
+
+.ir-status.is-success {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+/* ---------- Viewfinder ---------- */
+
+.ir-viewfinder {
+  position: relative;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  max-height: 68vh;
+  width: 100%;
+}
+
+.ir-viewfinder video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ir-viewfinder video.is-mirrored {
+  transform: scaleX(-1);
+}
+
+.ir-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--card);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ir-flash.is-on {
+  opacity: 0.8;
+  transition: none;
+}
+
+.ir-flash:not(.is-on) {
+  transition: opacity 220ms ease-out;
+}
+
+.ir-overlay {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  right: 0.65rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.ir-rec,
+.ir-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.ir-mode {
+  color: var(--text2);
+  font-weight: 600;
+}
+
+.ir-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--err);
+  animation: ir-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes ir-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.ir-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 1.25rem;
+  background: color-mix(in srgb, var(--bg2) 90%, transparent);
+  color: var(--text2);
+}
+
+.ir-placeholder p {
+  margin: 0;
+  max-width: 34rem;
+}
+
+.ir-placeholder-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ir-start {
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.8rem 1.6rem;
+}
+
+/* ---------- Buffer + save bar ---------- */
+
+.ir-buffer {
+  height: 0.65rem;
+  border-radius: var(--radius);
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.ir-buffer-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--a);
+  transition: width 240ms linear;
+}
+
+.ir-buffer-fill.is-ready {
+  background: var(--ok);
+}
+
+.ir-save-bar {
+  position: sticky;
+  bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 0.4rem 1.2rem color-mix(in srgb, var(--text) 18%, transparent);
+  z-index: 3;
+}
+
+.ir-save {
+  flex: 1;
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding: 1rem 1.25rem;
+  background: var(--pop);
+  border-color: var(--pop);
+  color: var(--on-pop);
+}
+
+.ir-save:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.ir-save:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.ir-save:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ir-clips-count {
+  color: var(--text2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ir-camera-tools {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ir-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text2);
+}
+
+.ir-zoom input[type="range"],
+.ir-field input[type="range"] {
+  accent-color: var(--a);
+}
+
+/* ---------- Settings ---------- */
+
+.ir-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.9rem;
+  align-items: end;
+}
+
+.ir-fieldset {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.7rem;
+  margin: 0;
+  grid-column: span 2;
+}
+
+.ir-fieldset legend {
+  color: var(--text2);
+  padding: 0 0.35rem;
+}
+
+.ir-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ir-preset.is-on {
+  background: var(--a);
+  border-color: var(--a);
+  color: var(--on-a);
+  font-weight: 700;
+}
+
+.ir-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text2);
+}
+
+.ir-custom input {
+  width: 5.5rem;
+}
+
+.ir-field {
+  min-width: 10rem;
+}
+
+.ir-check {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--text);
+  padding-bottom: 0.5rem;
+}
+
+.ir-check input {
+  accent-color: var(--a);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.ir-check input:disabled {
+  opacity: 0.45;
+}
+
+/* ---------- Saved clips ---------- */
+
+.ir-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ir-row-between {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.ir-clips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.ir-clip {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-bottom: 0.75rem;
+}
+
+.ir-clip video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--bg2);
+}
+
+.ir-clip-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+}
+
+.ir-clip-meta {
+  margin: 0;
+  color: var(--text2);
+  font-size: 0.9rem;
+}
+
+.ir-clip-badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--info);
+  color: var(--info);
+  background: color-mix(in srgb, var(--info) 12%, transparent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ir-clip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ir-danger {
+  color: var(--err);
+}
+
+.ir-about {
+  margin-top: 0.5rem;
+  color: var(--text2);
+  line-height: 1.55;
+}
+
+/* ---------- Focus, motion, small screens ---------- */
+
+.ir-panel button:focus-visible,
+.ir-panel input:focus-visible,
+.ir-panel select:focus-visible {
+  outline: 3px solid var(--pop);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .ir-viewfinder {
+    aspect-ratio: 4 / 5;
+    max-height: 60vh;
+  }
+
+  .ir-fieldset {
+    grid-column: span 1;
+  }
+
+  .ir-save {
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ir-dot {
+    animation: none;
+  }
+
+  .ir-flash:not(.is-on),
+  .ir-buffer-fill {
+    transition: none;
+  }
+
+  .ir-save:active:not(:disabled) {
+    transform: none;
+  }
+}
