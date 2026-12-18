@@ -1,6 +1,7 @@
 name: Image Resizer
 description: Resize images by pixels, percent or preset.
 seo: Resize images online by pixels, percent or preset with a locked aspect ratio. Choose Lanczos or nearest-neighbour and save as PNG, JPEG or WebP. Private, free.
+seo_title: Resize Images Online Free – Pixels, Percent, Presets
 category: Images
 tags: image resizer, resize image, scale, upscale, downscale, pixel art, png, jpeg, webp
 status: live

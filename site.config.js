@@ -13,19 +13,19 @@ module.exports = {
   ogImageAlt: 'Puzzles - free online tools for everyday tasks',
   logo: 'assets/img/icon-512.png',
   toolSuffix: ' | Puzzles',               // added to every tool page title
-  toolTitleMiddle: ' – Free Online Tool', // "Image Resizer – Free Online Tool | Puzzles"
+  toolTitleMiddle: ' – Free Online, No Upload', // fallback when a tool has no seo_title in info.txt
 
   // Titles & descriptions of the fixed pages. (Tool pages use their own info.txt.)
   pages: {
     'index.html': {
-      url: '/', title: 'Puzzles – Free Online Tools for Everyday Tasks',
-      description: 'Puzzles is a growing hub of free, private web tools. Resize and compress images, pick colors, turn photos into a PDF and more, all in your browser.',
+      url: '/', title: 'Puzzles – Free Image & PDF Tools, No Uploads, No Sign-Up',
+      description: 'Free image and PDF tools that run entirely in your browser: resize, compress, crop, merge, scan and convert. No uploads, no sign-up, nothing leaves your device.',
       keywords: ['free online tools', 'image resizer', 'image compressor', 'color picker', 'image to pdf', 'browser tools'],
       priority: '1.0', schema: 'home'
     },
     'tools/index.html': {
       url: '/tools/', title: 'All Tools – Free Image & PDF Tools | Puzzles',
-      description: 'Browse every Puzzles tool: resize and compress images, extract colors from a picture, or combine photos into a PDF. Free and private, no sign-up needed.',
+      description: 'Browse every free Puzzles tool: image resizer, compressor and cropper, PDF merger and scanner, and more. Files never leave your browser.',
       keywords: ['online tools', 'image tools', 'pdf tools', 'free web tools'],
       priority: '0.9', schema: 'tools'
     },
@@ -40,6 +40,12 @@ module.exports = {
       description: 'Get in touch with Puzzles. Ask a question, report a problem or suggest the next tool for the toolbox. We read every message.',
       keywords: ['contact puzzles', 'suggest a tool', 'feedback'],
       priority: '0.5', schema: 'contact'
+    },
+    'privacy.html': {
+      url: '/privacy.html', title: 'Privacy – Your Files Stay on Your Device | Puzzles',
+      description: 'How Puzzles handles your data: tools run in your browser, files are not uploaded, and what little data the site itself collects.',
+      keywords: ['privacy', 'no upload tools', 'private online tools'],
+      priority: '0.4', schema: 'privacy'
     },
     '404.html': {
       url: '/404.html', title: 'Page not found | Puzzles',

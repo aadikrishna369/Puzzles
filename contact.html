@@ -34,38 +34,56 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/theme.js"></script>
+<noscript><style>.reveal{opacity:1!important}</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","name":"Contact Puzzles – Questions, Feedback & Tool Ideas","url":"https://puzzles.buzz/contact.html","description":"Get in touch with Puzzles. Ask a question, report a problem or suggest the next tool for the toolbox. We read every message."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://puzzles.buzz/"},{"@type":"ListItem","name":"Contact","item":"https://puzzles.buzz/contact.html","position":2}]}]}</script>
 <!--head:end-->
 </head>
 <body>
-<div id="site-header"></div>
+<!--header:start--><header class="nav"><div class="wrap nav-in"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h7.5a3.5 3.5 0 1 1 7 0H28v7.5a3.5 3.5 0 1 0 0 7V28H6z"/></svg>Puzzles</a><nav class="menu"><a href="index.html">Home</a><a href="tools/index.html">Tools</a><a href="about.html">About</a><a href="contact.html" class="on">Contact</a></nav><a class="btn sm" href="tools/index.html">Explore tools</a><button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle light and dark mode"></button><button class="burger" aria-label="Menu">☰</button></div></header><!--header:end-->
 <main>
 <section class="wrap pagehead"><span class="kicker">Contact</span>
   <h1 style="font-size:clamp(34px,5vw,56px)">Say <span class="grad">hello.</span></h1>
   <p class="sub">Questions, feedback or an idea for a new tool? We&rsquo;d love to hear it.</p></section>
 <section class="sec wrap" style="padding-top:30px"><div class="split">
-  <form class="panel reveal" id="cf">
-    <div class="fld"><label for="n">Your name</label><input id="n" required></div>
-    <div class="fld"><label for="e">Email</label><input id="e" type="email" required></div>
-    <div class="fld"><label for="t">Topic</label><select id="t"><option>General question</option><option>Suggest a tool</option><option>Report a problem</option><option>Partnership</option></select></div>
-    <div class="fld"><label for="m">Message</label><textarea id="m" required></textarea></div>
-    <button class="btn" type="submit">Send message</button>
-    <p class="note" id="ok">This opens your email app with the message ready to send.</p>
-  </form>
+  <div class="panel reveal">
+    <!-- Embedded Google Form. To change forms, replace both URLs below
+         with the new form's embed address (Send > Embed in Google Forms). -->
+    <iframe id="gf-frame" title="Contact Puzzles"
+      src="https://docs.google.com/forms/d/e/1FAIpQLSe1WHnuAYaMJ4N6ecJy-_9d8rgxAUmW2SBTA3P9umv-xUMqvQ/viewform?embedded=true"
+      style="width:100%;height:780px;border:0;border-radius:12px;background:transparent"
+      loading="lazy">Loading the contact form...</iframe>
+    <p class="note" id="gf-fallback" hidden>
+      The form could not be embedded here.
+      <a id="gf-link" href="https://docs.google.com/forms/d/e/1FAIpQLSe1WHnuAYaMJ4N6ecJy-_9d8rgxAUmW2SBTA3P9umv-xUMqvQ/viewform?usp=dialog" target="_blank" rel="noopener">Open it in a new tab</a>
+      instead.
+    </p>
+    <p class="note" id="gf-setup" hidden>Contact form coming soon.</p>
+  </div>
   <div id="faq">
-    <details class="faq reveal" open><summary>Are Puzzles tools free?</summary><p>Edit this answer to match your plans &mdash; for example: &ldquo;Yes, every tool is free to use.&rdquo;</p></details>
+    <details class="faq reveal" open><summary>Are Puzzles tools free?</summary><p>Yes &mdash; every tool on Puzzles is free to use, with no sign-up needed.</p></details>
     <details class="faq reveal"><summary>Is my data uploaded anywhere?</summary><p>Where possible, tools process your files directly in your browser, so nothing leaves your device.</p></details>
     <details class="faq reveal"><summary>How do I suggest a new tool?</summary><p>Use the form &mdash; choose &ldquo;Suggest a tool&rdquo; and tell us what job it should do.</p></details>
   </div>
 </div></section>
 </main>
-<div id="site-footer"></div>
+<!--footer:start--><footer class="foot"><div class="wrap"><div class="foot-g"><div><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h7.5a3.5 3.5 0 1 1 7 0H28v7.5a3.5 3.5 0 1 0 0 7V28H6z"/></svg>Puzzles</a><p>Small, sharp tools for everyday tasks. Find the missing piece and get on with your day.</p></div><div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="tools/index.html">All tools</a></li><li><a href="about.html">About</a></li></ul></div><div><h4>Support</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="contact.html#faq">FAQ</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="copy">© 2026 Puzzles. All rights reserved.</div></div></footer><!--footer:end-->
 <script src="assets/js/site.js" data-root=""></script>
 <script>
-// Change this to your real address:
-var TO='hello@puzzles.example';
-document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();
-  var g=function(i){return document.getElementById(i).value};
-  location.href='mailto:'+TO+'?subject='+encodeURIComponent('[Puzzles] '+g('t'))+'&body='+encodeURIComponent(g('m')+'\n\n- '+g('n')+' ('+g('e')+')');});
+(function () {
+  var frame = document.getElementById('gf-frame');
+  var fallback = document.getElementById('gf-fallback');
+  var setup = document.getElementById('gf-setup');
+  if (!frame) return;
+  if (frame.getAttribute('src').indexOf('REPLACE_WITH') !== -1) {
+    frame.hidden = true;
+    setup.hidden = false;
+    return;
+  }
+  // If the embed is blocked (some browsers/privacy settings), offer the
+  // direct link instead of leaving a blank box.
+  var loaded = false;
+  frame.addEventListener('load', function () { loaded = true; });
+  setTimeout(function () { if (!loaded) fallback.hidden = false; }, 6000);
+})();
 </script>
 </body></html>

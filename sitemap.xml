@@ -21,6 +21,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://puzzles.buzz/privacy.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://puzzles.buzz/tools/image-to-pdf/</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>

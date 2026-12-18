@@ -21,3 +21,11 @@
 .pz-result{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;word-break:break-word}
 .pz-toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-90px);background:var(--elev);border:1px solid var(--line);padding:10px 18px;border-radius:12px;transition:.4s;z-index:9}
 .pz-toast.show{transform:translate(-50%,0)}
+
+/* Related tools (pre-rendered by build.js on every tool page) */
+.pz-related{max-width:760px;margin:0 auto;padding:0 20px 70px}
+.pz-related h2{font-size:22px;letter-spacing:-.01em;margin:0 0 14px}
+.pz-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.pz-related-card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-decoration:none;color:var(--text);transition:transform .2s,border-color .2s}
+.pz-related-card:hover{transform:translateY(-2px);border-color:var(--a)}
+.pz-related-card span{color:var(--text2);font-size:14px}

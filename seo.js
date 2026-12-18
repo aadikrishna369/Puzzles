@@ -47,9 +47,13 @@ function jsonLd(p, tools) {
   if (p.schema === 'home') {
     g.push({ '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: cfg.name, description: p.description, inLanguage: 'en' });
     g.push({ '@type': 'Organization', '@id': abs('/#org'), name: cfg.name, url: abs('/'), logo: abs(cfg.logo) });
+    g.push({ '@type': 'ItemList', name: 'Puzzles tools', itemListElement: tools.filter(t => t.status !== 'soon').map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/tools/${t.slug}/`), name: t.name })) });
   } else if (p.schema === 'tools') {
     g.push({ '@type': 'CollectionPage', name: p.title, url: abs(p.url), description: p.description, mainEntity: { '@type': 'ItemList', itemListElement: tools.filter(t => t.status !== 'soon').map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/tools/${t.slug}/`), name: t.name })) } });
     g.push(crumbs({ ...toolsCrumb, item: abs('/tools/') }));
+  } else if (p.schema === 'privacy') {
+    g.push({ '@type': 'WebPage', name: p.title, url: abs(p.url), description: p.description });
+    g.push(crumbs({ '@type': 'ListItem', name: 'Privacy', item: abs(p.url) }));
   } else if (p.schema === 'about' || p.schema === 'contact') {
     g.push({ '@type': p.schema === 'about' ? 'AboutPage' : 'ContactPage', name: p.title, url: abs(p.url), description: p.description });
     g.push(crumbs({ '@type': 'ListItem', name: p.schema === 'about' ? 'About' : 'Contact', item: abs(p.url) }));
@@ -79,7 +83,7 @@ function headBlock(p, root, tools, colors) {
     `<meta name="theme-color" media="(prefers-color-scheme: light)" content="${colors.light}">`,
     `<meta name="theme-color" media="(prefers-color-scheme: dark)" content="${colors.dark}">`,
     '<meta name="color-scheme" content="light dark">',
-    `<meta property="og:type" content="${p.kind === 'tool' ? 'website' : p.schema === 'home' ? 'website' : 'article'}">`,
+    `<meta property="og:type" content="${p.kind === 'tool' || p.schema === 'home' || p.schema === 'tools' ? 'website' : 'article'}">`,
     `<meta property="og:site_name" content="${esc(cfg.name)}">`,
     `<meta property="og:locale" content="${cfg.locale}">`,
     `<meta property="og:title" content="${esc(p.title)}">`,
@@ -99,6 +103,7 @@ function headBlock(p, root, tools, colors) {
     `<link rel="apple-touch-icon" href="${R}assets/img/apple-touch-icon.png">`,
     ...css.map(c => `<link rel="stylesheet" href="${R}assets/css/${c}.css">`),
     `<script src="${R}assets/js/theme.js"></script>`,
+    '<noscript><style>.reveal{opacity:1!important}</style></noscript>',
     p.noindex ? '' : jsonLd(p, tools),
     END
   ];

@@ -5,7 +5,7 @@
   const PIECE = 'M6 6h7.5a3.5 3.5 0 1 1 7 0H28v7.5a3.5 3.5 0 1 0 0 7V28H6z';
   window.PZ.piece = PIECE;
   const path = location.pathname.toLowerCase();
-  const cur = /\/tools(\/|$)/.test(path) ? 'tools' : path.includes('about') ? 'about' : path.includes('contact') ? 'contact' : path.endsWith('404.html') ? '' : 'home';
+  const cur = /\/tools(\/|$)/.test(path) ? 'tools' : path.includes('about') ? 'about' : path.includes('contact') ? 'contact' : (path.includes('privacy') || path.endsWith('404.html')) ? '' : 'home';
   const nav = [['home', 'Home', 'index.html'], ['tools', 'Tools', 'tools/index.html'], ['about', 'About', 'about.html'], ['contact', 'Contact', 'contact.html']];
 
   const logo = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${PIECE}"/></svg>`;
@@ -18,12 +18,15 @@
   const footer = `<footer class="foot"><div class="wrap"><div class="foot-g">
     <div><a class="logo" href="${root}index.html">${logo}Puzzles</a><p>Small, sharp tools for everyday tasks. Find the missing piece and get on with your day.</p></div>
     <div><h4>Explore</h4><ul><li><a href="${root}index.html">Home</a></li><li><a href="${root}tools/index.html">All tools</a></li><li><a href="${root}about.html">About</a></li></ul></div>
-    <div><h4>Support</h4><ul><li><a href="${root}contact.html">Contact</a></li><li><a href="${root}contact.html#faq">FAQ</a></li><li><a href="${root}contact.html">Suggest a tool</a></li></ul></div>
+    <div><h4>Support</h4><ul><li><a href="${root}contact.html">Contact</a></li><li><a href="${root}contact.html#faq">FAQ</a></li><li><a href="${root}privacy.html">Privacy</a></li></ul></div>
     </div><div class="copy">© ${new Date().getFullYear()} Puzzles. All rights reserved.</div></div></footer>`;
 
   const h = document.getElementById('site-header'), f = document.getElementById('site-footer');
-  h ? h.outerHTML = header : document.body.insertAdjacentHTML('afterbegin', header);
-  f ? f.outerHTML = footer : document.body.insertAdjacentHTML('beforeend', footer);
+  // build.js pre-renders header/footer for crawlers/no-JS; only inject when absent.
+  if (h) h.outerHTML = header;
+  else if (!document.querySelector('header.nav')) document.body.insertAdjacentHTML('afterbegin', header);
+  if (f) f.outerHTML = footer;
+  else if (!document.querySelector('footer.foot')) document.body.insertAdjacentHTML('beforeend', footer);
 
   if (window.PZTheme) document.querySelectorAll('[data-theme-toggle]').forEach(b => { if (!b.firstChild) b.innerHTML = PZTheme.icon; });
   const navEl = document.querySelector('.nav');

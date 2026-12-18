@@ -10,7 +10,7 @@ PuzzleWebsite/
 ├── site.config.js        domain, share image, titles + descriptions of the fixed pages   (SEO settings)
 ├── prompt.txt            fill in, paste into Claude, get a ready-made new tool
 ├── build.js              run after changes: node build.js
-├── seo.js · scan-tools.js · server.js                     helper scripts (no packages needed)
+├── seo.js · scan-tools.js · prerender.js · server.js       helper scripts (no packages needed)
 ├── sitemap.xml · robots.txt                               written by build.js
 ├── assets/
 │   ├── css/theme.css     *** ALL COLOURS - the one file to edit to restyle the whole site ***
@@ -52,7 +52,7 @@ Light/dark: follows the visitor's system setting on first visit, the sun/moon bu
 
 ```
 node server.js      # http://localhost:3000 - new tool folders appear within ~8 seconds
-node build.js       # bakes manifest.js, SEO tags, sitemap.xml, robots.txt  (run before uploading)
+node build.js       # bakes manifest.js, SEO tags, pre-rendered cards/header/footer, sitemap.xml, robots.txt (run before uploading)
 ```
 Static hosting (Netlify, GitHub Pages, any host): run `node build.js`, upload the folder.
 
@@ -75,4 +75,4 @@ Open Graph, Twitter card, theme-color, icons, JSON-LD (WebSite, WebApplication, 
 Never edit the block between `<!--head:start-->` and `<!--head:end-->` by hand; edit `site.config.js` or the tool's `info.txt`.
 Keep the domain in `site.config.js` correct. Submit `https://yourdomain/sitemap.xml` in Google Search Console.
 
-`contact.html` has no backend: the form opens the visitor's email app. Change `hello@puzzles.example` at the bottom of that file.
+`contact.html` embeds a Google Form (responses land in Google Sheets). To swap forms, replace both form URLs in that file. See CHANGES.md for the 2026-12-18 update notes.

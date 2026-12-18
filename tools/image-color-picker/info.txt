@@ -1,6 +1,7 @@
 name: Image Color Picker
 description: Pick exact colors and palettes from any image.
 seo: Pick colors from any image with a pixel-grid magnifier, get HEX, RGB, HSL and CMYK values, extract a palette and export it. Free and private, no upload.
+seo_title: Image Color Picker – HEX, RGB, HSL from Any Photo
 category: Images
 tags: color picker, image color picker, eyedropper, palette, hex, rgb, hsl, cmyk, dominant color
 status: live

@@ -1,6 +1,7 @@
 name: Image Compressor
 description: Shrink PNG, JPG and WebP files in seconds.
-seo: Compress PNG, JPG and WebP images online with a simple quality slider and preview the final size before downloading. Free, and your files never leave your device.
+seo: Compress PNG, JPG and WebP images online with a quality slider and preview the final size before downloading. Free, and files never leave your device.
+seo_title: Compress Images Online Free – PNG, JPG, WebP
 category: Images
 tags: image compressor, compress image, optimize, reduce file size, png, jpg, webp
 status: live

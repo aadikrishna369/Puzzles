@@ -5,7 +5,7 @@ window.PUZZLES_TOOLS = [
     "name": "Images to PDF",
     "description": "Combine photos into a single, ordered PDF.",
     "seo": "Turn JPG, PNG and WebP images into one PDF for free. Reorder and rotate pages, pick a layout, add a password. Runs in your browser, nothing is uploaded.",
-    "seoTitle": "",
+    "seoTitle": "Convert Images to PDF Online Free – No Upload",
     "category": "Documents",
     "tags": [
       "pdf",
@@ -24,7 +24,7 @@ window.PUZZLES_TOOLS = [
     "name": "Instant Replay",
     "description": "Save the last 10 seconds, after it happens.",
     "seo": "Instant replay camera online: record continuously and save the last 10, 20 or 30 seconds after the moment happens. Free, private, no uploads.",
-    "seoTitle": "",
+    "seoTitle": "Instant Replay Camera – Save the Last 10 Seconds",
     "category": "Video",
     "tags": [
       "instant replay camera",
@@ -42,7 +42,7 @@ window.PUZZLES_TOOLS = [
     "name": "Document Scanner",
     "description": "Scan documents with your camera into a PDF.",
     "seo": "Scan documents to PDF online for free with your camera. Auto-crop, straighten and enhance pages privately in your browser - nothing is uploaded.",
-    "seoTitle": "",
+    "seoTitle": "Scan Documents to PDF Online Free – No Upload",
     "category": "Documents",
     "tags": [
       "document scanner",
@@ -60,7 +60,7 @@ window.PUZZLES_TOOLS = [
     "name": "Image Resizer",
     "description": "Resize images by pixels, percent or preset.",
     "seo": "Resize images online by pixels, percent or preset with a locked aspect ratio. Choose Lanczos or nearest-neighbour and save as PNG, JPEG or WebP. Private, free.",
-    "seoTitle": "",
+    "seoTitle": "Resize Images Online Free – Pixels, Percent, Presets",
     "category": "Images",
     "tags": [
       "image resizer",
@@ -81,8 +81,8 @@ window.PUZZLES_TOOLS = [
     "slug": "image-compressor",
     "name": "Image Compressor",
     "description": "Shrink PNG, JPG and WebP files in seconds.",
-    "seo": "Compress PNG, JPG and WebP images online with a simple quality slider and preview the final size before downloading. Free, and your files never leave your device.",
-    "seoTitle": "",
+    "seo": "Compress PNG, JPG and WebP images online with a quality slider and preview the final size before downloading. Free, and files never leave your device.",
+    "seoTitle": "Compress Images Online Free – PNG, JPG, WebP",
     "category": "Images",
     "tags": [
       "image compressor",
@@ -102,7 +102,7 @@ window.PUZZLES_TOOLS = [
     "name": "Image Color Picker",
     "description": "Pick exact colors and palettes from any image.",
     "seo": "Pick colors from any image with a pixel-grid magnifier, get HEX, RGB, HSL and CMYK values, extract a palette and export it. Free and private, no upload.",
-    "seoTitle": "",
+    "seoTitle": "Image Color Picker – HEX, RGB, HSL from Any Photo",
     "category": "Images",
     "tags": [
       "color picker",
@@ -122,13 +122,17 @@ window.PUZZLES_TOOLS = [
   {
     "slug": "image-cropper",
     "name": "Image Cropper",
-    "description": "Crop your images easily!",
-    "seo": "Crop images online for free with Puzzles Image Cropper. Easily resize, trim, and crop pictures to your desired dimensions. No downloads or sign-ups required.",
-    "seoTitle": "",
-    "category": "Image",
+    "description": "Crop images to an exact size or aspect ratio.",
+    "seo": "Crop images online for free to an exact size or aspect ratio, with presets for common formats. Private by design: nothing is uploaded, no sign-up.",
+    "seoTitle": "Crop Images Online Free – Exact Size, No Upload",
+    "category": "Images",
     "tags": [
-      "image",
-      "crop"
+      "image cropper",
+      "crop image",
+      "crop photo",
+      "trim image",
+      "aspect ratio",
+      "square crop"
     ],
     "status": "live",
     "featured": false,
@@ -139,7 +143,7 @@ window.PUZZLES_TOOLS = [
     "name": "PDF to Images",
     "description": "Convert selected PDF pages to PNG or JPG images.",
     "seo": "Convert PDF pages to PNG or JPG images online. Free and private: pick the pages you want and download them as images or a ZIP, right in your browser.",
-    "seoTitle": "",
+    "seoTitle": "PDF to Images – Convert PDF Pages to PNG or JPG",
     "category": "Documents",
     "tags": [
       "pdf to image",
@@ -157,7 +161,7 @@ window.PUZZLES_TOOLS = [
     "name": "PDF Compressor",
     "description": "Shrink a PDF file size, right in your browser.",
     "seo": "Compress a PDF online for free and reduce its file size in seconds. Private by design: your file is compressed in your browser and never uploaded.",
-    "seoTitle": "",
+    "seoTitle": "Compress PDF Online Free – Reduce File Size",
     "category": "Documents",
     "tags": [
       "pdf compressor",
@@ -175,7 +179,7 @@ window.PUZZLES_TOOLS = [
     "name": "Add Images to PDF",
     "description": "Insert images into a PDF, exactly where you want.",
     "seo": "Add JPG or PNG images to a PDF online for free. Insert them as new pages or place them on a page, privately in your browser - no uploads.",
-    "seoTitle": "",
+    "seoTitle": "Add Images to a PDF Online Free – No Upload",
     "category": "Documents",
     "tags": [
       "add image to pdf",
@@ -193,7 +197,7 @@ window.PUZZLES_TOOLS = [
     "name": "Merge PDF",
     "description": "Combine multiple PDFs into one, in any order.",
     "seo": "Merge PDF files online for free into one document. Reorder files, pick pages and download, privately in your browser - your files are never uploaded.",
-    "seoTitle": "",
+    "seoTitle": "Merge PDF Files Online Free – Combine PDFs",
     "category": "Documents",
     "tags": [
       "merge pdf",

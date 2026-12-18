@@ -1,6 +1,7 @@
 name: Instant Replay
 description: Save the last 10 seconds, after it happens.
 seo: Instant replay camera online: record continuously and save the last 10, 20 or 30 seconds after the moment happens. Free, private, no uploads.
+seo_title: Instant Replay Camera – Save the Last 10 Seconds
 category: Video
 tags: instant replay camera, rolling buffer recorder, save last 10 seconds, replay camera, dashcam recorder
 status: live
